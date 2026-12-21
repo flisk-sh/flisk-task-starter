@@ -12,14 +12,16 @@ RUN npm install -g nodemon
 
 COPY package*.json ./
 
-RUN npm ci && \
+RUN npm ci --ignore-scripts && \
  npm cache clean --force && \
  mv /usr/local/app/node_modules /node_modules
 
-COPY . .
+COPY docker-compose.test.yml package-lock.json package.json server.js ./
+COPY views ./views
 
 ENV PORT=80
 EXPOSE 80
 
+USER node
 ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["node", "server.js"]
