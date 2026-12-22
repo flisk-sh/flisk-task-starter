@@ -24,7 +24,7 @@ def get_redis():
 @app.route("/", methods=['POST','GET'])
 def hello():
     voter_id = request.cookies.get('voter_id')
-    if not voter_id:
+    if not voter_id or len(voter_id) != 15 or any(c not in '0123456789abcdef' for c in voter_id):
         voter_id = hex(random.getrandbits(64))[2:-1]
 
     vote = None
