@@ -10,7 +10,7 @@ WORKDIR /usr/local/app
 # have nodemon available for local dev use (file watching)
 RUN npm install --ignore-scripts -g nodemon
 
-COPY package*.json ./
+COPY package.json package-lock.json ./
 
 RUN npm ci --ignore-scripts && \
  npm cache clean --force && \
