@@ -1,4 +1,4 @@
-FROM python:3.10-slim
+FROM python:3.15-slim
 
 # add apache bench (ab) tool
 RUN apt-get update \
